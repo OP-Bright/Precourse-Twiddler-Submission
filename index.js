@@ -11,8 +11,10 @@ $(() => {
     currentTweets++;
     const $tweet = $('<div class="tweet"></div>');
     const text = `@${tweet.user}: ${tweet.message}`;
+    const timestamp = `Posted ${moment().format("dddd, MMMM Do YYYY, h:mm:ss a")}`;
 
     $tweet.text(text);
+    $tweet.append(`<p class="timestamp"> ${timestamp} </p>`)
 
     return $tweet;
   });
@@ -21,8 +23,10 @@ $(() => {
     for(let i = streams.home.length - 1; i > currentTweets; i--) {
           const $tweet = $('<div class="tweet"></div>');
          const text = `@${streams.home[i].user}: ${streams.home[i].message}`;
+         const timestamp = `Posted ${moment().format("dddd, MMMM Do YYYY, h:mm:ss a")}`;
 
          $tweet.text(text);
+         $tweet.append(`<p class="timestamp"> ${timestamp} </p>`)
 
          $tweets.unshift($tweet);
     }
