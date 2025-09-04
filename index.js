@@ -18,7 +18,6 @@ $(() => {
   });
 
   let refreshTweets = () => {
-    console.log("temp")
     for(let i = streams.home.length - 1; i > currentTweets; i--) {
           const $tweet = $('<div class="tweet"></div>');
          const text = `@${streams.home[i].user}: ${streams.home[i].message}`;
@@ -27,6 +26,7 @@ $(() => {
 
          $tweets.unshift($tweet);
     }
+    currentTweets = $tweets.length;
     $tweetsDiv.empty();
     $tweetsDiv.append($tweets);
   }
