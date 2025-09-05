@@ -11,6 +11,7 @@ const streams = {
     sharksforcheap: [],
     mracus: [],
     douglascalhoun: [],
+    LolBurger65: [],
   },
 };
 const users = Object.keys(streams.users);
@@ -18,6 +19,8 @@ const users = Object.keys(streams.users);
 // Utility function for adding tweets to our data structures
 const addTweet = (newTweet) => {
   const username = newTweet.user;
+  // comment from rowan. The below code is kind of bad, and I had to manually add my user to the streams. It is trying to push onto undefined rather than an empty array.
+  // This is also an issue because of how it accesses the users for creating random tweets, as if it did work, now the current user would be available for random generation.
   streams.users[username].push(newTweet);
   streams.home.push(newTweet);
 };

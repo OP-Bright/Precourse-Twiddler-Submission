@@ -1,9 +1,32 @@
+window.visitor = "LolBurger65"
+
 $(() => {
+
   const $page = $('#all-contents');
 
   const $tweetsDiv = $('<div class="tweets"></div>');
 
   $page.append($tweetsDiv);
+
+  let $tweetEntry = $(`<div class="tweetEntryBox"></div>`)
+  $tweetEntry.append(`<textarea id="tweetEntryField" rows="3" cols="25" placeholder="Enter your tweet here!"></textarea>`)
+  let $submissionButton = $(`<button id="tweetSubmission"> Send Tweet </button>`)
+  $tweetEntry.append($submissionButton)
+
+  $submissionButton.click(() => {
+    // get the text from the textArea
+    // clear the text area
+    // add tweet with the writeTweet function
+    // refresh tweets
+
+    usersMessage = $(`#tweetEntryField`)[0].value;
+    $(`#tweetEntryField`)[0].value = "";
+    writeTweet(usersMessage);
+    refreshTweets();
+    enableClickFunctionality();
+  })
+
+  $page.prepend($tweetEntry);
 
   // let currentTweets = 0;
 
